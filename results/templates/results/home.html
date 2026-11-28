@@ -1,0 +1,9 @@
+{% extends "results/base.html" %}
+{% block content %}
+<h1>2011 Election Results – Delta State</h1>
+<div class="links">
+  <a href="{% url 'polling_unit' %}"><strong>1. Polling unit result →</strong><br><span class="muted">Pick LGA, ward and polling unit to see its result.</span></a>
+  <a href="{% url 'lga_result' %}"><strong>2. LGA summed result →</strong><br><span class="muted">Total of all polling unit results in a local government.</span></a>
+  <a href="{% url 'new_polling_unit' %}"><strong>3. Add results for a new polling unit →</strong><br><span class="muted">Enter scores for all parties.</span></a>
+</div>
+{% endblock %}

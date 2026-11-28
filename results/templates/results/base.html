@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Delta State 2011 Results{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'results/style.css' %}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'home' %}">Delta 2011 Results</a>
+  <a href="{% url 'polling_unit' %}" class="{% if request.resolver_match.url_name == 'polling_unit' %}active{% endif %}">Polling unit</a>
+  <a href="{% url 'lga_result' %}" class="{% if request.resolver_match.url_name == 'lga_result' %}active{% endif %}">LGA total</a>
+  <a href="{% url 'new_polling_unit' %}" class="{% if request.resolver_match.url_name == 'new_polling_unit' %}active{% endif %}">Add results</a>
+</header>
+<main>
+  {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'results/chained.js' %}"></script>
+</body>
+</html>

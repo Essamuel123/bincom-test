@@ -1,0 +1,47 @@
+{% extends "results/base.html" %}
+{% block title %}Polling unit result{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Polling unit result</h1>
+  <form method="get">
+    <div class="grid">
+      <div>
+        <label for="lga">Local Government</label>
+        <select id="lga">
+          <option value="">-- Select LGA --</option>
+          {% for l in lgas %}<option value="{{ l.lga_id }}">{{ l.lga_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="ward">Ward</label>
+        <select id="ward" disabled><option value="">Select an LGA first</option></select>
+      </div>
+      <div>
+        <label for="unit">Polling unit</label>
+        <select id="unit" name="pu" disabled><option value="">Select a ward first</option></select>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% if request.GET.pu %}
+<div class="card">
+  {% if unit %}
+    <h1>{{ unit.polling_unit_name|default:"Unnamed polling unit" }}</h1>
+    <p class="muted">
+      Number: {{ unit.polling_unit_number|default:"-" }} ·
+      Ward: {{ ward.ward_name|default:"-" }} · LGA: {{ lga.lga_name|default:"-" }}
+    </p>
+  {% endif %}
+  {% if rows %}
+    <table>
+      <thead><tr><th>Party</th><th class="num">Score</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><td>{{ r.party_abbreviation }}</td><td class="num">{{ r.party_score }}</td></tr>{% endfor %}</tbody>
+      <tfoot><tr><td>Total</td><td class="num">{{ total }}</td></tr></tfoot>
+    </table>
+  {% else %}
+    <p>No results have been announced for this polling unit.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "results/base.html" %}
+{% block title %}Add polling unit results{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Add results for a new polling unit</h1>
+  {% if errors %}<div class="msg error">{% for e in errors %}{{ e }}<br>{% endfor %}</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid">
+      <div>
+        <label for="lga">Local Government</label>
+        <select id="lga" name="lga" required>
+          <option value="">-- Select LGA --</option>
+          {% for l in lgas %}<option value="{{ l.lga_id }}" {% if form.lga == l.lga_id|stringformat:"s" %}selected{% endif %}>{{ l.lga_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="ward">Ward</label>
+        <select id="ward" name="ward" required disabled data-selected="{{ form.ward|default:'' }}"><option value="">Select an LGA first</option></select>
+      </div>
+      <div>
+        <label for="pu_name">Polling unit name</label>
+        <input id="pu_name" name="pu_name" required value="{{ form.pu_name|default:'' }}">
+      </div>
+      <div>
+        <label for="pu_number">Polling unit number</label>
+        <input id="pu_number" name="pu_number" placeholder="e.g. DT1708010" value="{{ form.pu_number|default:'' }}">
+      </div>
+      <div>
+        <label for="entered_by">Your name</label>
+        <input id="entered_by" name="entered_by" required value="{{ form.entered_by|default:'' }}">
+      </div>
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-top:22px">Party scores</h2>
+    <div class="grid">
+      {% for party, value in party_rows %}
+      <div>
+        <label for="score_{{ party }}">{{ party }}</label>
+        <input id="score_{{ party }}" name="score_{{ party }}" type="number" min="0" step="1" value="{{ value }}" required>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit">Save results</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "results/base.html" %}
+{% block title %}LGA result{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Summed result by Local Government</h1>
+  <form method="get">
+    <label for="lga_select">Local Government</label>
+    <select id="lga_select" name="lga" onchange="this.form.submit()">
+      <option value="">-- Select LGA --</option>
+      {% for l in lgas %}
+        <option value="{{ l.lga_id }}" {% if request.GET.lga == l.lga_id|stringformat:"s" %}selected{% endif %}>{{ l.lga_name }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button type="submit">Show result</button></noscript>
+  </form>
+</div>
+
+{% if selected_lga %}
+<div class="card">
+  <h1>{{ selected_lga.lga_name }}</h1>
+  <p class="muted">Sum of results from {{ unit_count }} polling unit{{ unit_count|pluralize }} in this LGA.</p>
+  {% if rows %}
+    <table>
+      <thead><tr><th>Party</th><th class="num">Total score</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><td>{{ r.party_abbreviation }}</td><td class="num">{{ r.total }}</td></tr>{% endfor %}</tbody>
+      <tfoot><tr><td>Total</td><td class="num">{{ grand_total }}</td></tr></tfoot>
+    </table>
+  {% else %}
+    <p>No polling unit results found for this LGA.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
